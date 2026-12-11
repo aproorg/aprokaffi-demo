@@ -58,7 +58,7 @@ $expectedTools = @{
     'retro-agent' = "['read', 'search']"
 }
 $expectedModels = @{
-    'feature-planner' = 'gpt-6.1-sol'
+    'feature-planner' = 'gpt-6.2-sol'
     'implementation-agent' = 'gpt-6-luna'
     'test-implementer' = 'gpt-6-luna'
 }

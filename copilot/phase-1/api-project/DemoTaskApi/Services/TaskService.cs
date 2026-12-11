@@ -17,18 +17,6 @@ public class TaskService : ITaskService
         return _tasks.FirstOrDefault(t => t.Id == id);
     }
 
-    public TaskItem? Complete(int id)
-    {
-        var task = GetById(id);
-        if (task is null)
-        {
-            return null;
-        }
-
-        task.IsComplete = true;
-        return task;
-    }
-
     public TaskItem Create(string title, int? ownerId = null)
     {
         var task = new TaskItem

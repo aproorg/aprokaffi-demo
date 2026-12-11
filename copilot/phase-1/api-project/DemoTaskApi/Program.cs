@@ -19,13 +19,6 @@ app.MapGet("/tasks/{id:int}", (int id, ITaskService service) =>
     return task is not null ? Results.Ok(task) : Results.NotFound();
 });
 
-// PATCH /tasks/{id}/complete — mark a task complete
-app.MapPatch("/tasks/{id:int}/complete", (int id, ITaskService service) =>
-{
-    var task = service.Complete(id);
-    return task is not null ? Results.Ok(task) : Results.NotFound();
-});
-
 // POST /tasks — create a task (optionally assigned to an owner)
 app.MapPost("/tasks", (CreateTaskRequest request, ITaskService service, ITaskOwnerService owners) =>
 {

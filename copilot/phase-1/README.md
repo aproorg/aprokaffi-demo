@@ -10,7 +10,7 @@ From this bare state, prompt Copilot:
 
 > Please init a new copilot-instructions.md in the phase 1 project
 
-To connect Copilot to Jira, add the Atlassian MCP server from a terminal, then sign in
+To connect Copilot to Jira, add the Jira MCP server from a terminal, then sign in
 with `/mcp` inside Copilot. Keep the name `jira`: the agents in later phases use its
 tools as `jira/*`.
 

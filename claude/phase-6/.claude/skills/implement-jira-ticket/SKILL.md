@@ -22,8 +22,8 @@ contract: if it doesn't say something, that's a signal to ask, not to guess.
 
 1. **Resolve the ticket.** Extract the issue key from whatever was given (a bare key like
    `GENAI-1805`, or a browse URL — the key is the segment right after `/browse/`). Use the
-   Jira MCP tools available in this session (a server named something like `atlassian` or
-   `jira`, configured in this project's `.mcp.json`) to fetch the issue's summary,
+   Jira MCP tools available in this session (the `jira` server added with
+   `claude mcp add`) to fetch the issue's summary,
    description, and any comments. If no Jira MCP tool is available, stop and tell the user
    — don't fabricate ticket content from the key alone.
 

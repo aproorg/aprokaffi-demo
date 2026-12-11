@@ -9,7 +9,7 @@ From this bare state, prompt:
 
 > Please init a new claude.md in the phase 1 project
 
-To connect Claude Code to Jira, add the Atlassian MCP server from a terminal in this
+To connect Claude Code to Jira, add the Jira MCP server from a terminal in this
 folder, then sign in with `/mcp` inside Claude Code:
 
 ```shell

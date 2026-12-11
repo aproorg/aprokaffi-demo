@@ -1,7 +1,7 @@
 ---
 name: feature-planner
 description: Analyze a ticket and this codebase, then produce a precise implementation plan and a precise test plan for the requested feature. Use this as the reasoning step before any code is written, so cheaper models further down the pipeline can execute mechanically instead of deciding anything themselves.
-model: gpt-6.1-sol
+model: gpt-6.2-sol
 include-custom-instructions: true
 tools: ['read', 'search']
 ---

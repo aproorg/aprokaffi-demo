@@ -27,7 +27,7 @@ prompting:
 
 > Now I want to expand my claude setup by creating a subagent that should handle the
 > implementation. The subagent should be called implementation-agent. It should be invoked
-> on a hiku model to save on token cost. It should read the jira ticket and then use that
+> on a haiku model to save on token cost. It should read the jira ticket and then use that
 > information to invoke the /implement-jira-ticket skill.
 
 and then use the new subagent:

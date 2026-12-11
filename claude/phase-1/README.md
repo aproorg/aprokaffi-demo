@@ -7,15 +7,16 @@ Claude Code setup at all — no `CLAUDE.md`, no `.mcp.json`, no skills or agents
 
 From this bare state, prompt:
 
-> Please init a new instruction.md in the phase 1 project
+> Please init a new claude.md in the phase 1 project
 
-If the Atlassian MCP isn't connected in your Claude Code yet, also add it (this prompt is
-not part of the live-demo notes; replace the ticket with your own):
+To connect Claude Code to Jira, add the Atlassian MCP server from a terminal in this
+folder, then sign in with `/mcp` inside Claude Code:
 
-> now please add to the local claude settings in this project a connection to the
-> atlassian mcp so I can call this ticket https://programm.jira.com/browse/GENAI-1805
+```shell
+claude mcp add --transport http jira https://mcp.atlassian.com/v1/mcp
+```
 
-Those prompts produce the starting point for [phase 2](../phase-2/README.md): a documented
+These two steps produce the starting point for [phase 2](../phase-2/README.md): a documented
 project with a live Jira MCP connection, but still no reusable Claude setup.
 
 Then, from this same state:

@@ -34,7 +34,7 @@ prompting:
 > 2. It should spawn a feature-planner subagent, that takes the information from the ticket
 >    and analyses the feature and comes up with a plan on how this feature should be
 >    implemented. one plan for feature implementation and one plan for how to test the new
->    feature. It should run on gpt-6.1-sol so it can reason about the code and how best to
+>    feature. It should run on gpt-6.2-sol so it can reason about the code and how best to
 >    execute the implementation. It should return that plan back to the orchestration agent.
 > 3. With the plan for implementation you should invoke a new subagent running on gpt-6-luna
 >    (since the plan should be extensive enough for the subagent to "blindly follow" the
@@ -49,7 +49,10 @@ prompting:
 >    1. This new test-implementation skill should be specialized on analysing code coverage
 >       and edge cases and wire and run tests to fully cover the implementation from the
 >       plan provided by the calling subagent
-> 5. Run a new RETRO subagent. the job of this retro agent is to go over this new
+> 5. run a new verification-agent that goes over the implementation of steps 3 and 4 and
+>    makes sure that the resulting code is up to standard, following the OWASP top 10 rules
+>    and the DRY principle
+> 6. Run a new RETRO subagent. the job of this retro agent is to go over this new
 >    orchestration workflow run and analyse what went well and what didn't go well. find the
 >    root causes of what went wrong and suggest improvements on these workflow files
 >    (including the retro agent itself)
@@ -59,17 +62,6 @@ and then run the new orchestrator. Select `feature-orchestrator` as the session 
 prompt:
 
 > Please use the feature-orchestrator agent to implement https://programm.jira.com/browse/GENAI-1805
-
-> **Presenter cue:** *hvað er plugin?* ("what is a plugin?") — show `/plugin`. This leads
-> into phase 5.
-
-The committed phase 5 and phase 6 snapshots also contain a `verification-agent`, added
-after the first live run. To reproduce it, insert this step before the RETRO step (and
-renumber the RETRO step as 6):
-
-> 5. run a new verification-agent that goes over the implementation of steps 3 and 4 and
->    makes sure that the resulting code is up to standard, following the OWASP top 10 rules
->    and the DRY principle
 
 ## Progression
 

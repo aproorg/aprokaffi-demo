@@ -46,7 +46,7 @@ Install `workshop-bootstrap` from that local marketplace, then invoke
 presents its detected stack, variables and file map for approval, and generates the same
 workflow with project-specific values. It refuses to overwrite an existing setup.
 For the workshop, phase 1 can serve as that target after its temporary reference setup
-has been removed by the presenter; do not delete it automatically.
+has been removed; do not delete it automatically.
 
 ## Try it yourself
 
@@ -69,7 +69,7 @@ against `..\test-copilot-marketplace\plugins\workshop-bootstrap\skills\bootstrap
 not a remote repository or installed cache.
 
 The retro remains read-only: no edits, branches, commits, pushes or pull requests. This
-is intentionally more conservative than the live-demo prompt above, which asks the retro
+is intentionally more conservative than the prompt above, which asks the retro
 to open a pull request.
 The local marketplace is part of this demo repository, not a separate Git checkout.
 Manifest metadata, model pins and MCP configuration are not proof of runtime model,

@@ -68,11 +68,19 @@ $marketplace = Get-Content -LiteralPath (Join-Path $marketplaceRoot '.github\plu
 foreach ($entry in $marketplace.plugins) {
     $source = Join-Path $marketplaceRoot $entry.source
     $metadata = Get-Content -LiteralPath (Join-Path $source 'plugin.json') -Raw | ConvertFrom-Json
-    Assert-That ($metadata.id -eq $entry.id) "Marketplace/plugin ID mismatch: $($entry.id)"
-    foreach ($component in $metadata.components.PSObject.Properties) {
-        foreach ($path in $component.Value) {
-            Assert-That (Test-Path -LiteralPath (Join-Path $source $path)) "Missing $($entry.id) component: $path"
-        }
+    Assert-That ($metadata.name -eq $entry.name) "Marketplace/plugin name mismatch: $($entry.name)"
+    Assert-That ($metadata.PSObject.Properties.Name -contains '$schema') "Not an Agent Plugins manifest (missing `$schema): $($entry.name)"
+    # Agent Plugins 1.0 has no component list; components are found at fixed paths.
+    $skillsRoot = Join-Path $source 'skills'
+    Assert-That (Test-Path -LiteralPath $skillsRoot) "Missing skills directory: $($entry.name)"
+    foreach ($skill in @(Get-ChildItem -LiteralPath $skillsRoot -Directory)) {
+        Assert-That (Test-Path -LiteralPath (Join-Path $skill.FullName 'SKILL.md')) "Missing SKILL.md: $($entry.name)/$($skill.Name)"
+    }
+    # Agents are only discovered under com.github.copilot/agents; a root agents/ folder is silently ignored.
+    Assert-That (-not (Test-Path -LiteralPath (Join-Path $source 'agents'))) "Unloaded agents/ directory in $($entry.name); use com.github.copilot/agents"
+    $agentRoot = Join-Path $source 'com.github.copilot\agents'
+    if (Test-Path -LiteralPath $agentRoot) {
+        Assert-That (@(Get-ChildItem -LiteralPath $agentRoot -Filter '*.agent.md' -File).Count -gt 0) "Empty agents directory: $($entry.name)"
     }
 }
 $mappedSources = @($manifest.generatedFileMap.PSObject.Properties.Name)

@@ -1,10 +1,6 @@
 {
-  "id": "dev-toolkit",
-  "name": "Developer Toolkit",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dev-tools-test",
   "version": "1.0.0",
-  "description": "Custom workflows for code auditing and PR generation.",
-  "components": {
-    "agents": ["./agents/code-auditor.agent.md"],
-    "skills": ["./skills/pr-reviewer"]
-  }
+  "description": "Custom workflows for code auditing and PR generation."
 }

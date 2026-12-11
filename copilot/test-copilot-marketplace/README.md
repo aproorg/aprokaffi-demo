@@ -24,9 +24,14 @@ The marketplace name is `aprokaffi-copilot-workshop`, distinct from the remote
 ## Workshop use
 
 Register this directory as a local marketplace in Copilot, then install
-`workshop-bootstrap` from **this** marketplace. Source edits do not automatically update
-an already installed plugin; update or reinstall the local plugin before demonstrating
+`workshop-bootstrap` from **this** marketplace. Plugins from a local directory marketplace
+are loaded live from this folder (Copilot copies nothing), so source edits take effect on
+`/restart` or in a new session; no update or reinstall is needed before demonstrating
 `/workshop-bootstrap:bootstrap`.
+
+Both plugins use the Agent Plugins 1.0 manifest, which has no component list: skills are
+found in `skills/<name>/SKILL.md` and agents in `com.github.copilot/agents/`. An `agents/`
+folder at the plugin root is silently ignored, and the template checks below reject it.
 
 [Phase 5](../phase-5/README.md) reviews its own project workflow.
 [Phase 6](../phase-6/README.md) introduces this marketplace, bootstrapping and
